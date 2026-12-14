@@ -131,6 +131,23 @@
     });
   });
 
+  /* Card dei servizi della stessa altezza da chiuse: uniforma l'altezza delle descrizioni */
+  (function () {
+    var descs = Array.prototype.slice.call(document.querySelectorAll('.service-desc'));
+    var heads = Array.prototype.slice.call(document.querySelectorAll('.service-body'));
+    if (!descs.length) return;
+    function equalize() {
+      descs.forEach(function (d) { d.style.minHeight = ''; });
+      heads.forEach(function (h) { h.style.minHeight = ''; });
+      var max = 0;
+      descs.forEach(function (d) { max = Math.max(max, d.getBoundingClientRect().height); });
+      descs.forEach(function (d) { d.style.minHeight = Math.ceil(max) + 'px'; });
+    }
+    equalize();
+    window.addEventListener('resize', equalize);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(equalize);
+  })();
+
   /* ---------- Come funziona: timeline animata allo scroll ---------- */
   (function () {
     var wrap = document.getElementById('timeline-wrap');

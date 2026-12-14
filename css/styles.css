@@ -366,7 +366,7 @@ strong { font-weight: 600; color: var(--black); }
    ========================================================= */
 .services-grid {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: 1fr;            /* tutte le card della stessa dimensione */
+  align-items: start;             /* card uguali da chiuse; la tendina allunga solo la sua */
   gap: clamp(20px, 2.4vw, 32px);
 }
 .service-card {
@@ -408,25 +408,20 @@ strong { font-weight: 600; color: var(--black); }
 .more-toggle[aria-expanded="true"] .more-icon::after { transform: translate(-50%, -50%) rotate(0); opacity: 0; }
 
 .more-toggle { position: relative; z-index: 5; }
-/* Pannello "Scopri di più": scorre sopra la card, le dimensioni delle card non cambiano */
+/* Tendina "Scopri di più": si apre verso il basso, sotto il pulsante */
+.service-more { display: grid; grid-template-rows: 1fr; }
 .js .service-more {
-  position: absolute; inset: 0; z-index: 4;
-  background: var(--box-bg);
-  padding: clamp(32px, 3.4vw, 48px) clamp(24px, 2.8vw, 36px) 104px;
-  display: flex; flex-direction: column; justify-content: center;
-  transform: translateY(100%); visibility: hidden;
-  transition: transform 450ms var(--ease), visibility 0s linear 450ms;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 450ms var(--ease);
 }
-.js .service-more.is-open { transform: none; visibility: visible; transition: transform 450ms var(--ease); }
-.js .service-more::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--accent); }
+.js .service-more.is-open { grid-template-rows: 1fr; }
+.service-more-inner { overflow: hidden; min-height: 0; }
+.js .service-more:not(.is-open) .service-more-inner { visibility: hidden; transition: visibility 0s linear 450ms; }
+.js .service-more .service-list { opacity: 0; transform: translateY(-8px); transition: opacity 350ms var(--ease), transform 350ms var(--ease); }
+.js .service-more.is-open .service-list { opacity: 1; transform: none; transition-delay: 120ms; }
 .service-list-title {
-  margin: 20px 0 14px; padding-top: 16px; border-top: 1px solid var(--line);
+  margin: 18px 0 14px; padding-top: 18px; border-top: 1px solid var(--line);
   font-size: var(--fs-micro); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--accent);
-}
-.js .service-more .service-list-title {
-  margin-top: 0; padding-top: 0; border-top: 0;
-  font-family: var(--font-display); font-size: clamp(1.5rem, 1.3rem + .6vw, 1.875rem); letter-spacing: .02em; text-transform: none; color: var(--black);
-  margin-bottom: 20px;
 }
 .service-list { display: grid; gap: 10px; }
 .service-list li { position: relative; padding-left: 22px; font-size: .9375rem; line-height: 1.5; }
